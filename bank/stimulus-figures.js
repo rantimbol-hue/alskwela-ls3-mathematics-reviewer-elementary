@@ -1,4 +1,4 @@
-/* Mathematics stimuli v4.1.1
+/* Mathematics stimuli v4.1.3
    Original data displays and geometry diagrams for the quiz and report.
    Coordinates start at the top left. Dimensions in diagrams are schematic. */
 globalThis.ls3MathFigures = (() => {
