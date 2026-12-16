@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "app_id": "Elementary_LS3_Mathematics",
-  "bank_version": "1.0.2",
+  "bank_version": "1.0.3",
   "trial_size": 30,
   "foundation_count": 90,
-  "foundation_sha256": "d18ca6071a3ea2450e8217a83bb77d30305a96ba61ac774b9871a0ec2b5132a9",
+  "foundation_sha256": "851bcca0ee59e8ebaa884321f5fd98d6a21baf1a040e5f2797bddfbbc1836af8",
   "foundation_sets": [
     "A",
     "B",

@@ -1,4 +1,4 @@
-/* Mathematics stimuli v4.1.3
+/* Mathematics stimuli v4.1.4
    Original data displays and geometry diagrams for the quiz and report.
    Coordinates start at the top left. Dimensions in diagrams are schematic. */
 globalThis.ls3MathFigures = (() => {
@@ -551,3 +551,54 @@ globalThis.ls3MathFigures = (() => {
     ['LS3M-ELEM-090',prism('A cube-shaped storage box with side length 3 cm.',3,3,3,{single:'3 cm'})],
   ]);
 })();
+
+// Retain the illustration (or text-only stimulus) used by pre-update snapshots.
+((figures)=>{
+  function register(id,height,stimulus,description,draw){
+    const old=figures.get(id);
+    figures.set(id,{width:320,height,description,previous:{stimulus,figure:old},draw:g=>draw(g,old)});
+  }
+  register('LS3M-ELEM-083',156,"The class recorded 12 apples and 8 oranges in a table.","One basket holds 12 apples and 8 oranges. The row for two identical baskets has two blanks.",(g)=>{
+    g.box(0,0,320,156,"#eff6fa");
+    g.box(0,0,320,32,"#153456");
+    g.label("Fruit in identical baskets",10,22,15,true,"#ffffff");
+    g.box(9,42,99,33,"#c6e7df");
+    g.label("Baskets",20,64,15,true,"#153456");
+    g.box(110,42,99,33,"#c6e7df");
+    g.label("Apples",121,64,15,true,"#153456");
+    g.box(211,42,99,33,"#c6e7df");
+    g.label("Oranges",222,64,15,true,"#153456");
+    g.box(9,77,99,33,"#ffffff");
+    g.label("1",20,99,15,false,"#153456");
+    g.box(110,77,99,33,"#ffffff");
+    g.label("12",121,99,15,false,"#153456");
+    g.box(211,77,99,33,"#ffffff");
+    g.label("8",222,99,15,false,"#153456");
+    g.box(9,112,99,33,"#ffffff");
+    g.label("2",20,134,15,false,"#153456");
+    g.box(110,112,99,33,"#ffffff");
+    g.label("?",121,134,15,false,"#153456");
+    g.box(211,112,99,33,"#ffffff");
+    g.label("?",222,134,15,false,"#153456");
+  });
+  register('LS3M-ELEM-025',174,"The learning center wants to know how learners travel to class. Every learner must answer using the same options.","Travel survey. Mark one way of traveling that covers the greatest distance to class. Choices are Walking, Bicycle, Bus and Other.",(g)=>{
+    g.box(0,0,320,174,"#eff6fa");
+    g.box(0,0,320,32,"#153456");
+    g.label("Travel survey • Sample",10,22,15,true,"#ffffff");
+    g.label("How do you travel for the greatest",12,55,14,false,"#153456");
+    g.label("distance on your way to class?",12,74,14,false,"#153456");
+    g.label("Mark one answer.",12,98,14,true,"#153456");
+    g.box(15,110,18,18,"#426278");
+    g.box(17,112,14,14,"#ffffff");
+    g.label("Walking",41,124,14,false,"#153456");
+    g.box(161,110,18,18,"#426278");
+    g.box(163,112,14,14,"#ffffff");
+    g.label("Bicycle",187,124,14,false,"#153456");
+    g.box(15,142,18,18,"#426278");
+    g.box(17,144,14,14,"#ffffff");
+    g.label("Bus",41,156,14,false,"#153456");
+    g.box(161,142,18,18,"#426278");
+    g.box(163,144,14,14,"#ffffff");
+    g.label("Other",187,156,14,false,"#153456");
+  });
+})(globalThis.ls3MathFigures);
