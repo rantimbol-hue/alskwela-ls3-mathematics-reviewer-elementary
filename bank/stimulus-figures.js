@@ -1,4 +1,4 @@
-/* Mathematics stimuli v4.2.0
+/* Mathematics stimuli v4.2.1
    Original data displays and geometry diagrams for the quiz and report.
    Coordinates start at the top left. Dimensions in diagrams are schematic. */
 globalThis.ls3MathFigures = (() => {
@@ -700,3 +700,108 @@ add(119,244,'Workshop time',(B,T,F)=>{
  B(84,194,15,2,ink);B(87,98,25,2,ink)
 })
 })();
+// Approved mobile and report illustrations. Saved trials retain their original context.
+((figures)=>{
+  function circle(path,x,y,r,fill){
+    path(Array.from({length:32},(_,k)=>{
+      const angle=k*Math.PI/16;
+      return [x+r*Math.cos(angle),y+r*Math.sin(angle)];
+    }),{closed:true,fill});
+  }
+  figures.set('LS3M-ELEM-013', {
+    width:320, height:249, description:"Seedling Measurements. Week 1: 4 cm; Week 2: 7 cm; Week 3: 10 cm; Week 4: 13 cm.",
+    previous:figures.get('LS3M-ELEM-013')?.previous,
+    draw({box,label,path}) {
+      box(0.0,0.0,320.0,249.0,'#ffffff');
+      box(0.0,0.0,320.0,35.0,'#143653');
+      label("Seedling height (cm)",12.0,24,17,true,'#ffffff');
+      path([[38.0,215.0],[311.0,215.0]],{stroke:'#143653',weight:1});
+      label("0",21.62,220,15,false,'#143653');
+      path([[38.0,184.0],[311.0,184.0]],{stroke:'#bfced8',weight:1});
+      label("3",21.62,189,15,false,'#143653');
+      path([[38.0,153.0],[311.0,153.0]],{stroke:'#bfced8',weight:1});
+      label("6",21.62,158,15,false,'#143653');
+      path([[38.0,122.0],[311.0,122.0]],{stroke:'#bfced8',weight:1});
+      label("9",21.62,127,15,false,'#143653');
+      path([[38.0,91.0],[311.0,91.0]],{stroke:'#bfced8',weight:1});
+      label("12",13.25,96,15,false,'#143653');
+      path([[38.0,60.0],[311.0,60.0]],{stroke:'#bfced8',weight:1});
+      label("15",13.25,65,15,false,'#143653');
+      label("4",66.25,164.66666666666666,17,true,'#143653');
+      label("Week 1",43.88,239,16,false,'#143653');
+      path([[71.0,173.667],[139.0,142.667]],{stroke:'#1e6390',weight:3});
+      label("7",134.25,133.66666666666669,17,true,'#143653');
+      label("Week 2",111.88,239,16,false,'#143653');
+      path([[139.0,142.667],[207.0,111.667]],{stroke:'#1e6390',weight:3});
+      label("10",197.5,102.66666666666667,17,true,'#143653');
+      label("Week 3",179.88,239,16,false,'#143653');
+      path([[207.0,111.667],[275.0,80.667]],{stroke:'#1e6390',weight:3});
+      label("13",265.5,71.66666666666666,17,true,'#143653');
+      label("Week 4",247.88,239,16,false,'#143653');
+      circle(path,71.0,173.667,4.0,'#1e6390');
+      circle(path,139.0,142.667,4.0,'#1e6390');
+      circle(path,207.0,111.667,4.0,'#1e6390');
+      circle(path,275.0,80.667,4.0,'#1e6390');
+    }
+  });
+  figures.set('LS3M-ELEM-047', {
+    width:320, height:249, description:"Recyclables Collected. Boys: 18 kg; Girls: 25 kg.",
+    previous:figures.get('LS3M-ELEM-047')?.previous,
+    draw({box,label,path}) {
+      box(0.0,0.0,320.0,249.0,'#ffffff');
+      box(0.0,0.0,320.0,35.0,'#143653');
+      label("Recyclables collected (kg)",12.0,24,17,true,'#ffffff');
+      path([[38.0,215.0],[311.0,215.0]],{stroke:'#143653',weight:1});
+      label("0",21.62,220,15,false,'#143653');
+      path([[38.0,184.0],[311.0,184.0]],{stroke:'#bfced8',weight:1});
+      label("5",21.62,189,15,false,'#143653');
+      path([[38.0,153.0],[311.0,153.0]],{stroke:'#bfced8',weight:1});
+      label("10",13.25,158,15,false,'#143653');
+      path([[38.0,122.0],[311.0,122.0]],{stroke:'#bfced8',weight:1});
+      label("15",13.25,127,15,false,'#143653');
+      path([[38.0,91.0],[311.0,91.0]],{stroke:'#bfced8',weight:1});
+      label("20",13.25,96,15,false,'#143653');
+      path([[38.0,60.0],[311.0,60.0]],{stroke:'#bfced8',weight:1});
+      label("25",13.25,65,15,false,'#143653');
+      box(92.0,103.4,42.0,111.6,'#086c69');
+      label("18",103.5,94.4,17,true,'#143653');
+      label("Boys",95.25,239,16,false,'#143653');
+      box(213.0,60.0,42.0,155.0,'#a54819');
+      label("25",224.5,51.0,17,true,'#143653');
+      label("Girls",217.56,239,16,false,'#143653');
+    }
+  });
+  figures.set('LS3M-ELEM-086', {
+    width:320, height:249, description:"Rice Sold. Mon: 30 kg; Tue: 45 kg; Wed: 25 kg; Thu: 40 kg.",
+    previous:figures.get('LS3M-ELEM-086')?.previous,
+    draw({box,label,path}) {
+      box(0.0,0.0,320.0,249.0,'#ffffff');
+      box(0.0,0.0,320.0,35.0,'#143653');
+      label("Rice sold (kg)",12.0,24,17,true,'#ffffff');
+      path([[38.0,215.0],[311.0,215.0]],{stroke:'#143653',weight:1});
+      label("0",21.62,220,15,false,'#143653');
+      path([[38.0,184.0],[311.0,184.0]],{stroke:'#bfced8',weight:1});
+      label("10",13.25,189,15,false,'#143653');
+      path([[38.0,153.0],[311.0,153.0]],{stroke:'#bfced8',weight:1});
+      label("20",13.25,158,15,false,'#143653');
+      path([[38.0,122.0],[311.0,122.0]],{stroke:'#bfced8',weight:1});
+      label("30",13.25,127,15,false,'#143653');
+      path([[38.0,91.0],[311.0,91.0]],{stroke:'#bfced8',weight:1});
+      label("40",13.25,96,15,false,'#143653');
+      path([[38.0,60.0],[311.0,60.0]],{stroke:'#bfced8',weight:1});
+      label("50",13.25,65,15,false,'#143653');
+      box(50.0,122.0,42.0,93.0,'#086c69');
+      label("30",61.5,113.0,17,true,'#143653');
+      label("Mon",55.44,239,16,false,'#143653');
+      box(118.0,75.5,42.0,139.5,'#086c69');
+      label("45",129.5,66.5,17,true,'#143653');
+      label("Tue",125.25,239,16,false,'#143653');
+      box(186.0,137.5,42.0,77.5,'#086c69');
+      label("25",197.5,128.5,17,true,'#143653');
+      label("Wed",190.56,239,16,false,'#143653');
+      box(254.0,91.0,42.0,124.0,'#086c69');
+      label("40",265.5,82.0,17,true,'#143653');
+      label("Thu",261.25,239,16,false,'#143653');
+    }
+  });
+})(globalThis.ls3MathFigures);
