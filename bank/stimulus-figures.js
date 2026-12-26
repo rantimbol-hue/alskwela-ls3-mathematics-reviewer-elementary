@@ -1,4 +1,4 @@
-/* Mathematics stimuli v4.1.4
+/* Mathematics stimuli v4.2.0
    Original data displays and geometry diagrams for the quiz and report.
    Coordinates start at the top left. Dimensions in diagrams are schematic. */
 globalThis.ls3MathFigures = (() => {
@@ -602,3 +602,101 @@ globalThis.ls3MathFigures = (() => {
     g.label("Other",187,156,14,false,"#153456");
   });
 })(globalThis.ls3MathFigures);
+
+// Original Elementary LS3 Mathematics classroom samples for Set D.
+(function(){
+const descriptions={
+  "97": "Bunting pattern. One section has 3 round flags and 4 square flags. A longer section with the same ratio has 12 round flags and an unknown number of square flags.",
+  "99": "Market stall record. Sales were ₱240.50 per day for 3 days. Stall rent was ₱35.00 per day. There was one delivery charge of ₱48.00 for the entire period.",
+  "105": "A dial gauge marked in psi shows 20, 24, 28, 32, 36 and 40 at equal intervals. One smaller mark lies halfway between each pair. The needle points halfway between 28 and 32. The target is 36 psi.",
+  "106": "A circular embroidery hoop has center O. A straight segment joins points A and B on opposite edges and passes through O.",
+  "108": "A triangular cloth panel has sides measuring 6 cm, 7 cm and 9 cm.",
+  "109": "A triangular sail has a horizontal base of 10 m. The perpendicular height from its top to the base is 4 m. The sloping left edge is 5 m.",
+  "110": "A garden consists of a 9 m by 6 m rectangle and a triangular section attached along the full 6 m side. The tip extends 4 m beyond that side at right angles. There is no overlap.",
+  "115": "Water bill. Previous reading 854 m³. Current reading 872 m³. Water charge ₱20 per m³. Fixed fee ₱35 for the month. No other charges.",
+  "116": "Reading survey. Mark one place where you spent the most time reading yesterday. Choices are Home, Library, Bus and Other.",
+  "117": "Library loans. Storybooks 36, atlases 19, magazines 42 and dictionaries 24.",
+  "118": "Seedlings planted. On Monday Group A planted 18 and Group B planted 26. On Friday Group A planted 30 and Group B planted 24.",
+  "119": "A workshop uses 200 minutes in all. A pie chart assigns 50% to practice, 30% to discussion and 20% to breaks."
+},ink='#173651',teal='#08685d',mint='#d7f0e7',white='#ffffff',gold='#fac55e',rust='#8c4226'
+function add(n,height,title,paint){
+globalThis.ls3MathFigures.set('LS3M-ELEM-'+String(n).padStart(3,'0'),{width:320,height,description:descriptions[n],draw(g){
+ const B=(x,y,w,h,c=white)=>g.box(x,y,w,h,c)
+ const T=(s,x,y,z=15,b=false,c=ink)=>g.label(s,x,y,z,b,c)
+ const F=(pts,fill)=>g.path(pts,{fill,closed:true})
+ B(0,0,320,height,'#e9f4f9');B(0,0,320,35,ink);T(title,12,23,16,true,white);T('SAMPLE',253,22,12,true,gold)
+ const R=(y,cols,rows,h=36)=>rows.forEach((row,i)=>row.forEach((v,j)=>{
+ B(cols[j],y+i*h,cols[j+1]-cols[j]-2,h-2,i?white:mint)
+ v.split('/').forEach((s,l)=>T(s,cols[j]+7,y+i*h+(v.includes('/')?h/2-4+l*18:h/2+5),15,!i,i?ink:teal))
+ }))
+ const dot=(x,y,r,c)=>F(Array.from({length:64},(_,k)=>[x+r*Math.cos(k*Math.PI/32),y+r*Math.sin(k*Math.PI/32)]),c)
+ paint(B,T,F,R,dot,g)
+}})
+}
+add(97,193,'Bunting pattern',(B,T,F,R)=>{
+ T('Both sections use the same ratio.',14,60,16,true)
+ R(74,[9,111,210,313],[['Section','Round flags','Square flags'],['Original','3','4'],['Longer','12','?']],36)
+})
+add(99,203,'Market stall record',(B,T,F,R)=>{
+ T('Three days at the market',13,60,16,true)
+ R(72,[9,105,198,313],[['Entry','Amount','Frequency'],['Sales','₱240.50','Each day'],['Stall rent','₱35.00','Each day'],['Delivery','₱48.00','Once in all']],30)
+})
+add(105,218,'Air pressure gauge',(B,T,F,R,dot)=>{
+ B(10,44,300,164);const p=(i,r)=>[160-r*Math.cos(i*Math.PI/10),162-r*Math.sin(i*Math.PI/10)]
+ F([...[...Array(61)].map((_,i)=>p(i/6,89)),...[...Array(61)].map((_,i)=>p(10-i/6,86))],ink)
+ for(let i=0;i<=10;i++){
+ F([p(i-.05,88),p(i+.05,88),p(i+.05,i%2?78:72),p(i-.05,i%2?78:72)],ink)
+ if(!(i%2)){let [x,y]=p(i,105);T(String(20+i*2),x-9,y+5,16,true)}
+ }
+ F([[154,162],[160,84],[166,162]],rust);dot(160,162,7,ink);T('psi',179,151,16,true)
+ T('Target pressure: 36 psi',72,194,16,true,teal)
+})
+add(106,220,'Embroidery hoop',(B,T,F,R,dot)=>{
+ B(9,44,302,167);dot(160,127,76,ink);dot(160,127,73,white);B(84,125,152,4,teal)
+ for(let x of [85,160,235])dot(x,127,5,ink)
+ T('A',61,133,18,true);T('B',247,133,18,true);T('O',153,116,17,true);T('Center',136,152,16)
+})
+add(108,217,'Cloth panel',(B,T,F)=>{
+ B(9,44,302,164);F([[60,173],[260,173],[144,69]],ink);F([[66,170],[252,170],[144,74]],mint)
+ T('6 cm',52,116,17,true);T('7 cm',219,116,17,true);T('9 cm',138,195,17,true)
+})
+add(109,214,'Triangular sail',(B,T,F)=>{
+ B(9,44,302,161);F([[40,168],[112,72],[280,168]],ink);F([[46,165],[113,76],[269,165]],mint)
+ for(let i=0;i<8;i++)B(111,75+i*11,2,7,ink)
+ B(112,151,15,2,ink);B(125,151,2,16,ink)
+ T('5 m',37,115,17,true);T('4 m',123,130,17,true);T('10 m',140,190,17,true)
+})
+add(110,218,'Garden plan',(B,T,F)=>{
+ B(9,44,302,165);B(58,74,171,114,ink);B(61,77,165,108,mint)
+ F([[229,74],[305,131],[229,188]],ink);F([[229,78],[300,131],[229,184]],'#ffe6ad')
+ for(let i=0;i<7;i++)B(229+i*10,130,7,2,ink)
+ B(229,132,11,2,ink);B(239,132,2,12,ink);B(229,142,12,2,ink)
+ T('9 m',125,66,17,true);T('6 m',18,137,17,true);T('4 m',238,124,15,true)
+})
+add(115,230,'Monthly water bill',(B,T,F,R)=>{
+ R(46,[9,205,313],[['Item','Amount'],['Previous reading','854 m³'],['Current reading','872 m³'],['Water charge per m³','₱20'],['Monthly fixed fee','₱35']],31)
+ T('No other charges.',15,217,15)
+})
+add(116,208,'Reading survey',(B,T)=>{
+ B(9,44,302,155);T('Where did you spend the most',20,70,17,true);T('time reading yesterday?',20,92,17,true)
+ T('Mark one place.',20,117,15,true,teal)
+ ;['Home','Library','Bus','Other'].forEach((s,i)=>{let x=21+139*(i%2),y=i<2?132:165;B(x,y,17,17,ink);B(x+2,y+2,13,13,white);T(s,x+25,y+14,16)})
+})
+add(117,210,'Library loans',(B,T,F,R)=>{
+ R(45,[9,174,313],[['Material','Copies borrowed'],['Storybooks','36'],['Atlases','19'],['Magazines','42'],['Dictionaries','24']],31)
+})
+add(118,239,'Seedlings planted',(B,T)=>{
+ B(9,44,302,186)
+ ;['Monday','Friday'].forEach((day,j)=>{let y=65+j*91;T(day,17,y,16,true);B(91,y+6,2,54,ink)
+ for(let i=0;i<2;i++){let n=[[18,26],[30,24]][j][i],top=y+9+i*26;T(i?'Group B':'Group A',17,top+16,15);B(93,top,n*6,20,i?teal:ink);T(String(n),100+n*6,top+16,16,true)}
+ })
+})
+add(119,244,'Workshop time',(B,T,F)=>{
+ B(9,44,302,191);T('Total time: 200 minutes',68,67,16,true)
+ const sector=(a,b,c)=>F([[160,153],...Array.from({length:61},(_,k)=>{let t=Math.PI*(a+(b-a)*k/60);return [160+77*Math.cos(t),153+77*Math.sin(t)]})],c)
+ sector(-.5,.5,ink);sector(.5,1.1,mint);sector(1.1,1.5,gold)
+ T('50%',179,158,16,true,white);T('30%',115,184,16,true);T('20%',119,123,16,true)
+ T('Practice',241,158,15,true);T('Discussion',12,199,14,true);T('Breaks',39,99,15,true)
+ B(84,194,15,2,ink);B(87,98,25,2,ink)
+})
+})();
